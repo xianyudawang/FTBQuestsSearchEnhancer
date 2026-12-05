@@ -1,14 +1,18 @@
 package org.gtlcore.ftbquestsearch.mixin;
 
 import dev.ftb.mods.ftblibrary.ui.Widget;
-import dev.ftb.mods.ftblibrary.ui.misc.AbstractButtonListScreen;
 import org.gtlcore.ftbquestsearch.QuestSearchText;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(value = AbstractButtonListScreen.class, remap = false)
+@Pseudo
+@Mixin(targets = {
+        "dev.ftb.mods.ftblibrary.ui.misc.ButtonListBaseScreen",
+        "dev.ftb.mods.ftblibrary.ui.misc.AbstractButtonListScreen"
+}, remap = false)
 public abstract class QuestSearchMixin {
 
     @Inject(method = "getFilterText", at = @At("RETURN"), cancellable = true)
