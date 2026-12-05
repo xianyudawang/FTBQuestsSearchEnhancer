@@ -1,0 +1,62 @@
+def modProperties = new Properties()
+file("${rootDir}/../gradle/mod.properties").withInputStream { modProperties.load(it) }
+
+group = modProperties.getProperty("maven_group")
+version = modProperties.getProperty("mod_version")
+
+base {
+    archivesName = "${modProperties.getProperty('mod_id')}-${minecraft_version}-${loader_name}"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(java_version.toInteger())
+    withSourcesJar()
+}
+
+sourceSets.main {
+    java.srcDir("../common/src/main/java")
+    resources.srcDir("../common/src/main/resources")
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+    options.release = java_version.toInteger()
+}
+
+def metadata = modProperties.collectEntries { key, value -> [(key): value] } + [
+        minecraft_version: minecraft_version,
+        loader_range: loader_range,
+        quests_range: quests_range,
+        library_range: library_range,
+        java_version: java_version
+]
+
+processResources {
+    inputs.properties(metadata)
+    filesMatching(["META-INF/mods.toml", "META-INF/neoforge.mods.toml", "*.mixins.json"]) {
+        expand(metadata)
+    }
+}
+
+tasks.withType(Jar).configureEach {
+    from(rootDir.parentFile) {
+        include "LICENSE", "LICENSE-GPL-3.0.txt"
+        into "META-INF/licenses"
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        url = "https://maven.ftb.dev/releases"
+        content { includeGroup("dev.ftb.mods") }
+    }
+    maven {
+        url = "https://maven.architectury.dev/"
+        content { includeGroup("dev.architectury") }
+    }
+    maven {
+        url = "https://maven.blamejared.com/"
+        content { includeGroup("mezz.jei") }
+    }
+}

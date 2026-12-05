@@ -1,0 +1,36 @@
+plugins {
+    id "java"
+    id "net.minecraftforge.gradle" version "6.0.54"
+}
+
+apply from: "../gradle/common.gradle"
+
+minecraft {
+    mappings channel: "official", version: minecraft_version
+
+    runs {
+        client {
+            workingDirectory project.file("run")
+            arg "-mixin.config=ftbquestsearch.mixins.json"
+            mods {
+                ftbquestsearch { source sourceSets.main }
+            }
+        }
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+
+    implementation(fg.deobf("dev.ftb.mods:ftb-library-forge:${library_version}") { transitive = false })
+    implementation(fg.deobf("dev.ftb.mods:ftb-quests-forge:${quests_version}") { transitive = false })
+    runtimeOnly(fg.deobf("dev.ftb.mods:ftb-teams-forge:${teams_version}") { transitive = false })
+    runtimeOnly(fg.deobf("dev.architectury:architectury-forge:${architectury_version}") { transitive = false })
+    runtimeOnly(fg.deobf("dev.ftb.mods:ftb-xmod-compat-forge:${xmod_compat_version}") { transitive = false })
+    runtimeOnly(fg.deobf("mezz.jei:jei-${minecraft_version}-forge:${jei_version}") { transitive = false })
+}
+
+tasks.named("jar") {
+    manifest.attributes("MixinConfigs": "ftbquestsearch.mixins.json")
+    finalizedBy("reobfJar")
+}

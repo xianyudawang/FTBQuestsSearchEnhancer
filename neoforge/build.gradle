@@ -1,0 +1,25 @@
+plugins {
+    id "java"
+    id "net.neoforged.moddev" version "2.0.141"
+}
+
+apply from: "../gradle/common.gradle"
+
+neoForge {
+    version = neoforge_version
+    runs {
+        client { client() }
+    }
+    mods {
+        ftbquestsearch { sourceSet(sourceSets.main) }
+    }
+}
+
+dependencies {
+    implementation("dev.ftb.mods:ftb-library-neoforge:${library_version}") { transitive = false }
+    implementation("dev.ftb.mods:ftb-quests-neoforge:${quests_version}") { transitive = false }
+    runtimeOnly("dev.ftb.mods:ftb-teams-neoforge:${teams_version}") { transitive = false }
+    runtimeOnly("dev.architectury:architectury-neoforge:${architectury_version}") { transitive = false }
+    runtimeOnly("dev.ftb.mods:ftb-xmod-compat-neoforge:${xmod_compat_version}") { transitive = false }
+    runtimeOnly("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}") { transitive = false }
+}

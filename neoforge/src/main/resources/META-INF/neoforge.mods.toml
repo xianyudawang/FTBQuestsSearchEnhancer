@@ -1,0 +1,36 @@
+modLoader = "javafml"
+loaderVersion = "${loader_range}"
+license = "${mod_license}"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+authors = "${mod_author}"
+description = '''
+Search FTB quest descriptions, objectives, and rewards from the quest book. Discover rewards from searchable quests in your recipe viewer before meeting their prerequisites.
+'''
+
+[[mixins]]
+config = "ftbquestsearch.mixins.json"
+
+[[dependencies.${mod_id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft_version}]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "ftblibrary"
+type = "required"
+versionRange = "${library_range}"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[dependencies.${mod_id}]]
+modId = "ftbquests"
+type = "required"
+versionRange = "${quests_range}"
+ordering = "AFTER"
+side = "CLIENT"
