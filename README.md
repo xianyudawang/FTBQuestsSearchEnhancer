@@ -6,7 +6,9 @@ xianyudawang · LGPL-3.0-only
 
 ## 安装与前置模组
 
-将对应 Minecraft 版本和加载器的本模组 JAR 放入客户端的 `mods` 目录。前置也要选同一 Minecraft 版本、同一加载器的发行包。
+本模组仅需在客户端安装即可正常使用。
+
+将对应 Minecraft 版本和加载器的 JAR 放入客户端的 `mods` 目录。前置也要选同一 Minecraft 版本、同一加载器的发行包。
 
 | Minecraft | 加载器 | 构建版本 |
 | --- | --- | --- |
