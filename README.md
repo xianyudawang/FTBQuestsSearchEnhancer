@@ -2,7 +2,7 @@
 
 xianyudawang · LGPL-3.0-only
 
-此分支面向 Minecraft 1.21.1（NeoForge）。[Minecraft 1.20.1（Forge）分支](https://github.com/xianyudawang/FTBQuestsSearchEnhancer/tree/1.20.1)
+此分支面向 Minecraft 1.20.1（Forge）。[Minecraft 1.21.1（NeoForge）分支](https://github.com/xianyudawang/FTBQuestsSearchEnhancer/tree/1.21.1)
 
 ## 安装与前置模组
 
