@@ -6,22 +6,29 @@ xianyudawang · LGPL-3.0-only
 
 ## 安装与前置模组
 
-将对应 Minecraft 版本和加载器的本模组 JAR 放入客户端的 `mods` 目录。下表列出本项目使用的依赖版本，手动安装时可以按这组版本搭配。
+将对应 Minecraft 版本和加载器的本模组 JAR 放入客户端的 `mods` 目录。前置也要选同一 Minecraft 版本、同一加载器的发行包。
 
-| 模组 | 用途 | 1.20.1 · Forge 47.4.20 | 1.21.1 · NeoForge 21.1.265 |
-| --- | --- | --- | --- |
-| FTB Quests | 必装，提供任务书 | 2001.4.14 | 2101.1.39 |
-| FTB Library | 必装，提供 FTB 界面和基础功能 | 2001.2.10 | 2101.1.40 |
-| FTB Teams | 必装，FTB Quests 的前置 | 2001.3.1 | 2101.1.9 |
-| Architectury API | 必装，FTB Quests 和 FTB Library 的前置 | 9.2.14 | 13.0.11 |
-| FTB XMod Compat | 可选，提供任务奖励查询联动 | 2.1.3 | 21.1.14 |
-| Just Enough Items（JEI） | 可选，显示任务奖励的获取来源 | 15.20.0.118 | 19.53.0.425 |
+| Minecraft | 加载器 | 构建版本 |
+| --- | --- | --- |
+| 1.20.1 | Forge 47.x。搭配 FTB Teams 2001.3.1 时，选 `≥47.1.47、<48` | 47.4.20 |
+| 1.21.1 | NeoForge `≥21.1.0、<21.2`。搭配 JEI 19.53.0.425 时，选 `≥21.1.238、<21.2` | 21.1.265 |
+
+| 必装模组 | 1.20.1 · Forge | 1.21.1 · NeoForge |
+| --- | --- | --- |
+| FTB Quests | `≥2001.1.1、<2002` | `≥2101.1.0、<2102` |
+| FTB Library | `≥2001.1.3、<2002` | `≥2101.1.1、<2102` |
+| FTB Teams | `≥2001.1.4` | `≥2101.1.0` |
+| Architectury API | `≥9.0.8` | `≥13.0.6` |
+
+FTB Quests 和 FTB Library 的范围与本模组的加载声明一致。FTB Teams 和 Architectury API 的下限来自 FTB 依赖的声明。选用更新的 FTB 模组时，也要满足它们各自在加载器和其他前置上的最低版本要求。构建使用的完整搭配见 [Forge 配置](forge/gradle.properties) 和 [NeoForge 配置](neoforge/gradle.properties)。
+
+部分早期 Forge 版 FTB Quests（例如 2001.1.1）还要求安装 Item Filters，最低为 `2001.1.0-build.55`。请按整合包使用的 FTB Quests 版本选择配套前置。
 
 ## 使用
 
 打开 FTB Quests 任务书并按 **Ctrl + F**。同一个搜索框也能匹配任务副标题、描述、目标和奖励的显示名称。选择任务链接可以定位到该链接对应的任务。
 
-如果同时安装 FTB XMod Compat 和 JEI，可从物品的获取来源反查任务奖励。FTB 允许搜索的任务即使未满足开始条件，也能列出符合展示条件的奖励。任务进度和奖励领取仍由 FTB Quests 处理。
+任务奖励反查需要额外安装 FTB XMod Compat 和 Just Enough Items（JEI）。构建使用的联动搭配是 Forge 的 FTB XMod Compat 2.1.3 与 JEI 15.20.0.118，以及 NeoForge 的 FTB XMod Compat 21.1.14 与 JEI 19.53.0.425。NeoForge 的奖励反查增强适用于带任务可搜索性检查的 FTB XMod Compat（从 21.1.3 开始）。如果整合包用 21.1.0–21.1.2，奖励反查沿用 FTB 的原有行为，任务书搜索仍可匹配任务内容。任务进度和奖励领取由 FTB Quests 处理。
 
 ## 构建
 
