@@ -1,4 +1,4 @@
-package org.gtlcore.ftbquestsearch.mixin;
+package io.github.xianyudawang.ftbquestsearch.mixin;
 
 import dev.ftb.mods.ftbquests.quest.QuestObjectBase;
 import org.spongepowered.asm.mixin.Mixin;

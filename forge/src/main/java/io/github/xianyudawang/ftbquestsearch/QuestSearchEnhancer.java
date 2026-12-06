@@ -1,4 +1,4 @@
-package org.gtlcore.ftbquestsearch;
+package io.github.xianyudawang.ftbquestsearch;
 
 import net.minecraftforge.fml.common.Mod;
 

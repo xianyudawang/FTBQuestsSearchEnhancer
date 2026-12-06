@@ -1,7 +1,7 @@
-package org.gtlcore.ftbquestsearch.mixin;
+package io.github.xianyudawang.ftbquestsearch.mixin;
 
 import dev.ftb.mods.ftblibrary.ui.Widget;
-import org.gtlcore.ftbquestsearch.QuestSearchText;
+import io.github.xianyudawang.ftbquestsearch.QuestSearchText;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
