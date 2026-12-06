@@ -1,4 +1,4 @@
-package org.gtlcore.ftbquestsearch;
+package io.github.xianyudawang.ftbquestsearch;
 
 import dev.ftb.mods.ftbquests.quest.Quest;
 import dev.ftb.mods.ftbquests.quest.QuestLink;

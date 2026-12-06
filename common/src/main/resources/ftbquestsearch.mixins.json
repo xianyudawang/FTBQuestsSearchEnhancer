@@ -1,7 +1,7 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "org.gtlcore.ftbquestsearch.mixin",
+  "package": "io.github.xianyudawang.ftbquestsearch.mixin",
   "compatibilityLevel": "JAVA_${java_version}",
   "client": [
     "QuestObjectButtonAccessor",

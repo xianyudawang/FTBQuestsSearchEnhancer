@@ -1,4 +1,4 @@
-package org.gtlcore.ftbquestsearch.mixin;
+package io.github.xianyudawang.ftbquestsearch.mixin;
 
 import dev.ftb.mods.ftbquests.quest.Quest;
 import dev.ftb.mods.ftbquests.quest.TeamData;
