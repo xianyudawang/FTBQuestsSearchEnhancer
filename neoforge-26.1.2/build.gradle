@@ -1,0 +1,34 @@
+plugins {
+    id "java"
+    id "net.neoforged.moddev" version "2.0.151"
+}
+
+apply from: "../gradle/common.gradle"
+
+// Share the text extractor and NeoForge entry point, but use 26.1.2's own mixins.
+sourceSets.main {
+    java.srcDir("../neoforge/src/main/java")
+    java.exclude "**/QuestObjectButtonAccessor.java", "**/QuestSearchMixin.java", "**/QuestRewardLookupMixin.java"
+    resources.setSrcDirs(["src/main/resources", "../neoforge/src/main/resources"])
+}
+
+neoForge {
+    version = neoforge_version
+    runs {
+        client { client() }
+    }
+    mods {
+        ftbquestsearch { sourceSet(sourceSets.main) }
+    }
+}
+
+dependencies {
+    implementation("dev.ftb.mods:ftb-library-neoforge:${library_version}") { transitive = false }
+    implementation("dev.ftb.mods:ftb-quests-neoforge:${quests_version}") { transitive = false }
+    runtimeOnly("dev.ftb.mods:ftb-teams-neoforge:${teams_version}") { transitive = false }
+    runtimeOnly("dev.ftb.mods:ftb-xmod-compat-neoforge:${xmod_compat_version}") { transitive = false }
+    runtimeOnly("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}") {
+        // JEI bundles its own modules, but declares Mezz Config as an external dependency.
+        exclude group: "mezz.jei"
+    }
+}
