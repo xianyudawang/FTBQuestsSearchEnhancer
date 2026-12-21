@@ -2,7 +2,9 @@
 
 xianyudawang · LGPL-3.0-only
 
-支持 Minecraft 26.1.2 和 1.21.1（NeoForge），以及 [Minecraft 1.20.1（Forge）](https://github.com/xianyudawang/FTBQuestsSearchEnhancer/tree/1.20.1)。
+此分支面向 Minecraft 26.1.2（NeoForge）。[下载 26.1.2 客户端模组](https://github.com/xianyudawang/FTBQuestsSearchEnhancer/releases/tag/v1.0.0-mc26.1.2)
+
+其他版本见 [Minecraft 1.21.1（NeoForge）分支](https://github.com/xianyudawang/FTBQuestsSearchEnhancer/tree/1.21.1)和 [Minecraft 1.20.1（Forge）分支](https://github.com/xianyudawang/FTBQuestsSearchEnhancer/tree/1.20.1)。
 
 ## 安装与前置模组
 
